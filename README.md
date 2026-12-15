@@ -144,6 +144,16 @@ host-side verification. Its canonical package lives at `skills/claude-cli`,
 discoverable by the skills CLI and referenced directly by Claude Code's
 marketplace. Use Agent Council for a discussion involving both Claude and Grok.
 
+### Agent Team Retrospective
+
+`agent-team-retrospective` runs blameless, evidence-based retrospectives for
+teams of agent sessions. A separate moderator session handles transport,
+deadlines and sealed notes and votes, and can forward the facilitation to a
+model with a clean context. A per-team briefing sets the round plan, decision
+authority, data rules and who keeps the result. It also covers single-provider
+teams and harnesses without session messaging. Its canonical package lives at
+`skills/agent-team-retrospective`, discoverable by the skills CLI.
+
 ### Idea Workbench
 
 `idea-workbench` turns a rough vision into a reviewed design and an
