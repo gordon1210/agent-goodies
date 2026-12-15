@@ -19,7 +19,7 @@ from typing import Any, Callable, Dict, List, Optional
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-CLIENT_SCRIPT = REPO_ROOT / "skills" / "grok-cli" / "scripts" / "grok_acp.py"
+CLIENT_SCRIPT = REPO_ROOT / "skills" / "agent-cli-grok" / "scripts" / "grok_acp.py"
 FAKE_AGENT = REPO_ROOT / "tests" / "fixtures" / "fake_grok_acp_agent.py"
 
 

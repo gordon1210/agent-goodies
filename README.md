@@ -28,15 +28,15 @@ install this standalone skill through the skills CLI. It activates for existing
 handoff repositories, explicit continuity requests, and agent/session
 transitions; initializing handoff state in a new repository remains opt-in.
 
-### Grok CLI
+### Agent CLI Grok
 
-`grok-cli` orchestrates xAI Grok Build as a bounded coding collaborator. It
+`agent-cli-grok` orchestrates xAI Grok Build as a bounded coding collaborator. It
 covers the interactive CLI, headless `grok -p` automation, structured output,
 sessions, ACP through `grok agent`, configuration, permissions, sandboxing, and
 extensions, with detailed patterns for delegation, agent pairing, consulting,
 rubber-duck dialogue, and independent review. A dependency-free Python bridge
 adds live ACP status, steering, cancellation, and permission handling. Its
-canonical package lives at `skills/grok-cli`, which makes it directly
+canonical package lives at `skills/agent-cli-grok`, which makes it directly
 discoverable by the skills CLI while Claude Code's marketplace references that
 same directory directly.
 
@@ -135,12 +135,12 @@ calls require authorization and installed, authenticated CLIs. Its canonical
 package lives at `skills/agent-council`, discoverable by the skills CLI and
 referenced directly by Claude Code's marketplace.
 
-### Claude CLI
+### Agent CLI Claude
 
-`claude-cli` provides a standard-library Python wrapper for bounded Claude Code
+`agent-cli-claude` provides a standard-library Python wrapper for bounded Claude Code
 headless consultations, structured results, stdin prompts, and exact-session
 follow-ups. It defaults to tool-free consultation and retains call artifacts for
-host-side verification. Its canonical package lives at `skills/claude-cli`,
+host-side verification. Its canonical package lives at `skills/agent-cli-claude`,
 discoverable by the skills CLI and referenced directly by Claude Code's
 marketplace. Use Agent Council for a discussion involving both Claude and Grok.
 
@@ -197,7 +197,7 @@ entry points.
     │   └── SKILL.md
     ├── handoff/
     │   └── SKILL.md
-    ├── grok-cli/
+    ├── agent-cli-grok/
     │   └── SKILL.md
     ├── deep-code-review/
     │   └── SKILL.md
@@ -217,7 +217,7 @@ entry points.
     │   └── SKILL.md
     ├── agent-council/
     │   └── SKILL.md
-    ├── claude-cli/
+    ├── agent-cli-claude/
     │   └── SKILL.md
     └── agent-team-retrospective/
         └── SKILL.md
@@ -271,7 +271,7 @@ available in every repository:
 ```bash
 npx skills add gordon1210/agent-goodies --skill add-tauri-native-window-effects --global
 npx skills add gordon1210/agent-goodies --skill handoff --global
-npx skills add gordon1210/agent-goodies --skill grok-cli --global
+npx skills add gordon1210/agent-goodies --skill agent-cli-grok --global
 npx skills add gordon1210/agent-goodies --skill deep-code-review --global
 npx skills add gordon1210/agent-goodies --skill rust-codebase-excellence --global
 npx skills add gordon1210/agent-goodies --skill design-ui-excellence --global
@@ -281,14 +281,14 @@ npx skills add gordon1210/agent-goodies --skill godot-engineering-suite --global
 npx skills add gordon1210/agent-goodies --skill godot-ui-design-excellence --global
 npx skills add gordon1210/agent-goodies --skill webdesign-excellence --global
 npx skills add gordon1210/agent-goodies --skill agent-council --global
-npx skills add gordon1210/agent-goodies --skill claude-cli --global
+npx skills add gordon1210/agent-goodies --skill agent-cli-claude --global
 npx skills add gordon1210/agent-goodies --skill agent-team-retrospective --global
 ```
 
 Omit `--global` for a project-scoped installation. A bundled helper, when
 present, stays inside the installed skill and requires no `package.json` script
 or launcher configuration. Handoff and Grok helpers require Python 3.9 or newer;
-the Godot helpers, Webdesign package validator, Agent Council, and Claude CLI
+the Godot helpers, Webdesign package validator, Agent Council, and Agent CLI Claude
 helpers require Python 3.10 or newer.
 These helpers have no third-party Python dependencies.
 
@@ -314,7 +314,7 @@ claude plugin marketplace add gordon1210/agent-goodies
 claude plugin install idea-workbench@agent-goodies
 claude plugin install add-tauri-native-window-effects@agent-goodies
 claude plugin install handoff@agent-goodies
-claude plugin install grok-cli@agent-goodies
+claude plugin install agent-cli-grok@agent-goodies
 claude plugin install deep-code-review@agent-goodies
 claude plugin install rust-codebase-excellence@agent-goodies
 claude plugin install design-ui-excellence@agent-goodies
@@ -324,7 +324,7 @@ claude plugin install godot-engineering-suite@agent-goodies
 claude plugin install godot-ui-design-excellence@agent-goodies
 claude plugin install webdesign-excellence@agent-goodies
 claude plugin install agent-council@agent-goodies
-claude plugin install claude-cli@agent-goodies
+claude plugin install agent-cli-claude@agent-goodies
 claude plugin install agent-team-retrospective@agent-goodies
 ```
 
@@ -355,8 +355,8 @@ python3 -m unittest discover -s skills/godot-ui-design-excellence/tests -v
 python3 skills/webdesign-excellence/scripts/validate_package.py
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s skills/webdesign-excellence/tests -v
 python3 -m unittest discover -s skills/agent-council/tests -v
-python3 -m unittest discover -s skills/claude-cli/tests -v
-cmp skills/agent-council/scripts/cli_runtime.py skills/claude-cli/scripts/cli_runtime.py
+python3 -m unittest discover -s skills/agent-cli-claude/tests -v
+cmp skills/agent-council/scripts/cli_runtime.py skills/agent-cli-claude/scripts/cli_runtime.py
 ```
 
 Run the two CLI helper suites in separate Python processes: each standalone skill

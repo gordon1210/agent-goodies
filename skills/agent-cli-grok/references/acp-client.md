@@ -16,7 +16,7 @@ Resolve the helper relative to this skill's `SKILL.md`, then start it through a
 host facility that keeps the process alive and permits later writes to stdin:
 
 ```bash
-python3 "<grok-cli-skill-directory>/scripts/grok_acp.py" \
+python3 "<agent-cli-grok-skill-directory>/scripts/grok_acp.py" \
   --cwd /absolute/project/path
 ```
 
@@ -122,7 +122,7 @@ cannot later write to that process's stdin. Start the same bridge with an
 additional control channel:
 
 ```bash
-python3 "<grok-cli-skill-directory>/scripts/grok_acp.py" \
+python3 "<agent-cli-grok-skill-directory>/scripts/grok_acp.py" \
   --cwd /absolute/project/path \
   --control-file auto
 ```
@@ -131,7 +131,7 @@ In this mode, stdin EOF does not close the bridge. Read `controlFile` from the
 `ready` event, then send each command from a separate process:
 
 ```bash
-python3 "<grok-cli-skill-directory>/scripts/grok_acp.py" send \
+python3 "<agent-cli-grok-skill-directory>/scripts/grok_acp.py" send \
   --control-file /absolute/path/from/ready \
   --json '{"id":"status-1","op":"status"}'
 ```

@@ -5,7 +5,7 @@
 From a checkout containing this skill:
 
 ```bash
-python3 -m unittest discover -s skills/claude-cli/tests -v
+python3 -m unittest discover -s skills/agent-cli-claude/tests -v
 ```
 
 Alternatively point `-s` at this installed skill's `tests/` directory. Tests
@@ -29,9 +29,17 @@ The following is a **separate opt-in validation using real account usage**:
    retained diagnostics. This validates the CLI/session contract, not general
    model reasoning quality.
 
-No native smoke-test success is claimed in this distribution. The behavioral
-skill evaluation prompts in `evals/evals.json` are also supplied but not claimed
-to have been executed by a model evaluator.
+The behavioral skill evaluation prompts in `evals/evals.json` are supplied but
+not claimed to have been executed by a model evaluator.
+
+## Target-installation smoke test — 2026-12-15
+
+Claude Code 2.1.347 on Linux, subscription authentication. `doctor` exited 0
+and found every checked flag in `--help`. A tool-free `ask` with
+`--model haiku --effort low` asked for the word `OK` and got it, with
+`type: result`, `subtype: success` and a canonical session UUID. A second `ask`
+with `--resume` of that UUID asked for the earlier word without repeating it,
+got it back, and kept the same session ID. Both calls exited 0.
 
 ## Repository integration check — 2026-09-09
 

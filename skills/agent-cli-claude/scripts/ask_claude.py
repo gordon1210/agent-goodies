@@ -78,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
             directory = args.out_dir.expanduser().absolute()
             directory.mkdir(mode=0o700, exist_ok=False)
         else:
-            directory = Path(tempfile.mkdtemp(prefix="claude-cli-"))
+            directory = Path(tempfile.mkdtemp(prefix="agent-cli-claude-"))
         print(f"Claude CLI artifacts: {directory}", file=sys.stderr)
         atomic_text(directory / "prompt.txt", prompt)
         atomic_json(directory / "request.json", request)
@@ -89,10 +89,10 @@ def main(argv: list[str] | None = None) -> int:
         print(result["text"] if args.text else encode_json(result), end="\n" if args.text else "")
         return 0
     except (CliError, OSError, ValueError) as exc:
-        print(f"claude-cli: {exc}", file=sys.stderr)
+        print(f"agent-cli-claude: {exc}", file=sys.stderr)
         return 1
     except KeyboardInterrupt:
-        print("claude-cli: interrupted; inspect retained artifacts before another call.", file=sys.stderr)
+        print("agent-cli-claude: interrupted; inspect retained artifacts before another call.", file=sys.stderr)
         return 130
 
 

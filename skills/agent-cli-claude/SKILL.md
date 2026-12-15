@@ -1,15 +1,16 @@
 ---
-name: claude-cli
+name: agent-cli-claude
 description: Use the installed Claude Code CLI through claude -p for a bounded second opinion, source review, consulting, or an exact-session follow-up. Includes a standard-library Python wrapper for stdin prompts, structured results, timeouts, and --resume UUID. Use when the user requests Claude or authorizes Claude as a collaborator. Not for the Claude web app, direct API calls, an Agent SDK, an app server, or multi-agent council orchestration.
 license: MIT
 compatibility: "Python 3.10+ and an installed, authenticated Claude Code CLI supporting the documented flags. No SDK or Python packages required."
 metadata:
   version: "1.0.0"
-  last-reviewed: "2026-09-09"
-  validation: "Offline fixture and subprocess tests; native CLI smoke test required on the target installation."
+  last-reviewed: "2026-12-15"
+  tested-cli-version: "2.1.347"
+  validation: "Offline fixture and subprocess tests; native smoke test passed on Claude Code 2.1.347 (Linux). Repeat it on each target installation."
 ---
 
-# Claude CLI
+# Agent CLI Claude
 
 Use the real installed `claude` executable, only through non-interactive `-p`.
 Keep the delegated task bounded. The host remains responsible for verification.
@@ -28,7 +29,7 @@ skill installation layout. Run its `doctor` with the intended project `--cwd`
 once per environment, and again after CLI or configuration changes:
 
 ```bash
-python3 /path/to/claude-cli/scripts/ask_claude.py doctor --cwd /absolute/project
+python3 /path/to/agent-cli-claude/scripts/ask_claude.py doctor --cwd /absolute/project
 ```
 
 Inspect the reported version and help against
@@ -60,7 +61,7 @@ but that input is visible in the **wrapper's** argv and possibly shell history.
 ## Invoke the bundled wrapper
 
 ```bash
-python3 /path/to/claude-cli/scripts/ask_claude.py ask \
+python3 /path/to/agent-cli-claude/scripts/ask_claude.py ask \
   --cwd /absolute/project \
   --prompt-file /approved/work/claude-question.md \
   --out-dir /approved/work/claude-call-01

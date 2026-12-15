@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent CLI Claude"
+  short_description: "Consult Claude Code through bounded headless calls."
+  default_prompt: "Use $agent-cli-claude to get a bounded, tool-free second opinion from the installed Claude Code CLI, then verify its claims."

@@ -673,11 +673,11 @@ class GrokAcpBridge:
                 "protocolVersion": PROTOCOL_VERSION,
                 "clientCapabilities": {},
                 "clientInfo": {
-                    "name": "grok-cli-skill",
-                    "title": "Grok CLI Skill ACP Bridge",
+                    "name": "agent-cli-grok-skill",
+                    "title": "Agent CLI Grok Skill ACP Bridge",
                     "version": CLIENT_VERSION,
                 },
-                "_meta": {"clientIdentifier": "grok-cli-skill"},
+                "_meta": {"clientIdentifier": "agent-cli-grok-skill"},
             },
             self.startup_timeout,
         )

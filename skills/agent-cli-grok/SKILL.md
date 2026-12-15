@@ -1,5 +1,5 @@
 ---
-name: grok-cli
+name: agent-cli-grok
 description: Operate and orchestrate the xAI Grok Build CLI as a bounded coding collaborator. Use when invoking `grok`, especially `grok -p` for headless prompts, `grok agent` for ACP integrations, exact session continuation, delegated implementation or review, agent pairing, consulting, rubber-duck dialogue, structured output, or CLI configuration and diagnostics. Do not use for the Grok web app or direct xAI API integration unless Grok Build CLI behavior is involved.
 license: MIT
 compatibility: "Current stable Grok Build CLI only; update older installations before using this skill."
@@ -9,7 +9,7 @@ metadata:
   tested-cli-version: "1.0.13"
 ---
 
-# Grok CLI
+# Agent CLI Grok
 
 Use the installed Grok Build CLI as a deliberately scoped collaborator. Choose
 the smallest mode that fits the interaction, give Grok a complete task packet,

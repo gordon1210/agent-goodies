@@ -44,8 +44,8 @@ jobs:
       - name: Run Agent Council offline tests
         run: python3 -m unittest discover -s skills/agent-council/tests -v
 
-      - name: Run Claude CLI offline tests
-        run: python3 -m unittest discover -s skills/claude-cli/tests -v
+      - name: Run Agent CLI Claude offline tests
+        run: python3 -m unittest discover -s skills/agent-cli-claude/tests -v
 
       - name: Check shared CLI runtime copies
-        run: cmp skills/agent-council/scripts/cli_runtime.py skills/claude-cli/scripts/cli_runtime.py
+        run: cmp skills/agent-council/scripts/cli_runtime.py skills/agent-cli-claude/scripts/cli_runtime.py

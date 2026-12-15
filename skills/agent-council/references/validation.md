@@ -24,7 +24,7 @@ validator checks packaged JSON and references. CI compares both copies of the
 common runtime with:
 
 ```bash
-cmp skills/agent-council/scripts/cli_runtime.py skills/claude-cli/scripts/cli_runtime.py
+cmp skills/agent-council/scripts/cli_runtime.py skills/agent-cli-claude/scripts/cli_runtime.py
 ```
 
 Run both suites separately to avoid Python module-name collisions when two

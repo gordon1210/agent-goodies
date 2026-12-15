@@ -54,8 +54,8 @@
       "category": "Productivity"
     },
     {
-      "name": "grok-cli",
-      "source": "./skills/grok-cli",
+      "name": "agent-cli-grok",
+      "source": "./skills/agent-cli-grok",
       "strict": false,
       "skills": [
         "./"
@@ -171,8 +171,8 @@
       "category": "Productivity"
     },
     {
-      "name": "claude-cli",
-      "source": "./skills/claude-cli",
+      "name": "agent-cli-claude",
+      "source": "./skills/agent-cli-claude",
       "strict": false,
       "skills": [
         "./"

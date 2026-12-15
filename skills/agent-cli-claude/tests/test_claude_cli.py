@@ -30,7 +30,7 @@ def result(**overrides):
 
 class ClaudeTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(prefix="claude-cli-test-")
+        self.tmp = tempfile.TemporaryDirectory(prefix="agent-cli-claude-test-")
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name)
 

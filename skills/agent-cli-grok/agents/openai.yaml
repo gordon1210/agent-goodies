@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent CLI Grok"
+  short_description: "Orchestrate Grok Build through headless CLI or ACP."
+  default_prompt: "Use $agent-cli-grok to get a bounded, read-only second opinion from Grok Build on this task."

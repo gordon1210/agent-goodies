@@ -13,7 +13,7 @@ JSON completion uses `type`, `subtype`, `is_error`, `result`, and `session_id`;
 internal-turn limits and incomplete results do not count as contributions.
 Exact resumes require a canonical UUID matching the result's session ID.
 
-The adapter reuses the same portable transport/profile as **claude-cli**:
+The adapter reuses the same portable transport/profile as **agent-cli-claude**:
 ordinary `-p`, `--safe-mode`, an empty built-in tool set, `dontAsk`, empty strict
 MCP configuration, a deny rule for MCP tools, disabled skills/browser, and a
 per-invocation hooks-disable setting. It does **not** use `--bare`, which the
@@ -88,15 +88,15 @@ because some documented flags are hidden. Any unsupported argument fails the
 actual call, without a fallback to a less-restricted command.
 
 Do not hard-code a newer version number as tested, guess model IDs, or claim
-fixture tests validated native auth/permissions. Where the existing grok-cli
+fixture tests validated native auth/permissions. Where the existing agent-cli-grok
 skill imposes a stricter installed/stable/tested-version gate, honor that gate
 when using it. Refresh behavior deliberately rather than adding silent legacy
 fallbacks here.
 
 ## Sources
 
-- Existing Grok skill, inspected at repository revision `e1f48462632e91f05f0e302ef7d3e9c16979ecee`: https://github.com/gordon1210/agent-goodies/tree/main/skills/grok-cli
-- Existing headless contract: https://github.com/gordon1210/agent-goodies/blob/main/skills/grok-cli/references/headless.md
+- Existing Grok skill, inspected at repository revision `e1f48462632e91f05f0e302ef7d3e9c16979ecee`: https://github.com/gordon1210/agent-goodies/tree/e1f48462632e91f05f0e302ef7d3e9c16979ecee/skills/grok-cli
+- Existing headless contract: https://github.com/gordon1210/agent-goodies/blob/e1f48462632e91f05f0e302ef7d3e9c16979ecee/skills/grok-cli/references/headless.md
 - xAI/SpaceXAI CLI reference: https://docs.x.ai/build/cli/reference
 - Headless/scripting: https://docs.x.ai/build/cli/headless-scripting
 - Sessions: https://docs.x.ai/build/features/sessions

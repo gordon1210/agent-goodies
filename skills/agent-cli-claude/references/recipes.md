@@ -5,7 +5,7 @@ script path; it is a normal shell variable, not a host-specific skill macro.
 The directories and material must already be authorized for this task.
 
 ```bash
-CLAUDE_HELPER=/absolute/path/to/claude-cli/scripts/ask_claude.py
+CLAUDE_HELPER=/absolute/path/to/agent-cli-claude/scripts/ask_claude.py
 python3 "$CLAUDE_HELPER" doctor --cwd /absolute/project
 ```
 

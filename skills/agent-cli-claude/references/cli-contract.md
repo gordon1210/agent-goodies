@@ -1,8 +1,9 @@
 # CLI contract and boundaries
 
-Reviewed against official documentation on **2026-09-09**. No native installed
-Claude Code version was live-tested while producing this skill. The tests use
-explicitly labeled fixtures. Do not interpret the review date as a version pin.
+Reviewed on **2026-12-15** against the help output of Claude Code 2.1.347 and
+live-tested on that installation (Linux): a tool-free call and an exact-session
+resume both returned the accepted envelope. The offline tests use explicitly
+labeled fixtures. Do not interpret the review date as a version pin.
 
 ## Transport
 
@@ -28,6 +29,17 @@ claude -p --output-format json
 The read profile replaces the empty built-in tool set with `Read,Glob,Grep` and
 preapproves those same tools. It does not enable Bash, edits, web, or subagents.
 The wrapper supplies `--resume` only for an explicit canonical UUID.
+`--max-turns` is accepted but not listed in `--help`. `--effort` accepts
+`low`, `medium`, `high`, `xhigh` and `max`.
+
+Flags the wrapper deliberately does not use:
+
+- `--restricted` confines file tools to the working directories, but it also
+  ignores user, project and local settings, including the configured model.
+- `--permission-prompts none` adds nothing to `--permission-mode dontAsk`,
+  which already denies every tool that is not preapproved.
+- `--no-session-persistence` would make `--resume` impossible.
+- `--bare` does not read subscription OAuth credentials (see below).
 
 `--safe-mode` disables ordinary customizations while preserving the normal
 authentication path. It is not `--bare`: the latter does not read subscription
