@@ -182,6 +182,19 @@
         "name": "gordon1210"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "agent-team-retrospective",
+      "source": "./skills/agent-team-retrospective",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Run blameless, evidence-based retrospectives for teams of agent sessions, with a separate moderator session and sealed notes and votes.",
+      "author": {
+        "name": "gordon1210"
+      },
+      "category": "Productivity"
     }
   ]
 }

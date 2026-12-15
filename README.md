@@ -152,7 +152,8 @@ deadlines and sealed notes and votes, and can forward the facilitation to a
 model with a clean context. A per-team briefing sets the round plan, decision
 authority, data rules and who keeps the result. It also covers single-provider
 teams and harnesses without session messaging. Its canonical package lives at
-`skills/agent-team-retrospective`, discoverable by the skills CLI.
+`skills/agent-team-retrospective`, discoverable by the skills CLI and
+referenced directly by Claude Code's marketplace.
 
 ### Idea Workbench
 
@@ -216,7 +217,9 @@ entry points.
     │   └── SKILL.md
     ├── agent-council/
     │   └── SKILL.md
-    └── claude-cli/
+    ├── claude-cli/
+    │   └── SKILL.md
+    └── agent-team-retrospective/
         └── SKILL.md
 ```
 
@@ -279,6 +282,7 @@ npx skills add gordon1210/agent-goodies --skill godot-ui-design-excellence --glo
 npx skills add gordon1210/agent-goodies --skill webdesign-excellence --global
 npx skills add gordon1210/agent-goodies --skill agent-council --global
 npx skills add gordon1210/agent-goodies --skill claude-cli --global
+npx skills add gordon1210/agent-goodies --skill agent-team-retrospective --global
 ```
 
 Omit `--global` for a project-scoped installation. A bundled helper, when
@@ -321,6 +325,7 @@ claude plugin install godot-ui-design-excellence@agent-goodies
 claude plugin install webdesign-excellence@agent-goodies
 claude plugin install agent-council@agent-goodies
 claude plugin install claude-cli@agent-goodies
+claude plugin install agent-team-retrospective@agent-goodies
 ```
 
 ## Local development

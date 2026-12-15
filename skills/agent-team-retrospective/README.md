@@ -62,7 +62,14 @@ agent-team-retrospective/
 npx skills add gordon1210/agent-goodies --skill agent-team-retrospective --global
 ```
 
-Omit `--global` for a project-scoped installation. Install the skill for the
+For Claude Code, the repository's marketplace also offers it:
+
+```bash
+claude plugin marketplace add gordon1210/agent-goodies
+claude plugin install agent-team-retrospective@agent-goodies
+```
+
+Omit `--global` for a project-scoped skills CLI installation. Install the skill for the
 participant sessions, the moderator session, and a keeper session that is not a
 participant.
 
